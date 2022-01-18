@@ -1,4 +1,3 @@
-# Milestone 1
 ## Console redirection
 * Start off at the super micro web interface at https://super-ipmi2.cyber.local
 * At the top hover over remote control and choose console redirection, then launch console
@@ -65,3 +64,4 @@
 * Finally, set a static IP on the mgmt1 VM and acess the pfsense admin login
   * Go through the wizard and set the DNS server, hostname, domain, admin password and uncheck block RFC1918 Private networks.
 * The mgmt VM should now have access to the internet and the SYS350-internal network
+## Reflection
