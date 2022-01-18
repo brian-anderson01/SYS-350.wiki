@@ -65,3 +65,4 @@
   * Go through the wizard and set the DNS server, hostname, domain, admin password and uncheck block RFC1918 Private networks.
 * The mgmt VM should now have access to the internet and the SYS350-internal network
 ## Reflection
+In the first lab, milestone 1 I accessed my supermicro through view portal and started by installing ESXi on it using virtual storage. Once installed, I set up a static IP address and configured DNS settings. After this, I was able to access the ESXi management directly through a web browser. Once here, I set up a management VM as well as a pfSense firewall. Getting everything working was relatively easy and without issue for this milestone. One of the only issues was getting connected to view portal, which fixed itself after a little bit. The installation of ESXi and the VM setup was relatively easy and familiar. 
