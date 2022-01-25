@@ -59,3 +59,11 @@
     * Set the domain name as vsphere.local and set a password
 * Uncheck join CEIP
 * Finally, click finish and let the process run
+* Once it's finished click close and it will open the vcenter web page
+  * Log in and then change the url to vcenter.brian.local:5480 this will bring you to the management interface
+  * Log in again and choose time from the left, and make sure the ntp is set
+  * If that is all good, choose update from the left then click check updates -> Check CDROM + URL
+  * Once it loads, sort by release date and choose the newest one then click stage and install
+  * Accept the terms and click next
+  * Uncheck join CEIP
+  * Check the box saying the vCenter has been backed up and click finish. Now just wait for the server to update
