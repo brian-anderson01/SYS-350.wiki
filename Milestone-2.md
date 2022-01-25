@@ -28,7 +28,7 @@
 ### vCenter setup prerequisites
 * Add an A record to the DNS server for the vcenter host, 10.0.17.3
 * To start off, mount the VCSA ISO to the DVD drive of mgmt1 and connect it
-* From the ESXi web management, chose manage on the left
+* From the ESXi web management, choose manage on the left
   * Click system then choose time & date
   * Choose edit NTP settings
   * Click the circle to use NTP and input `pool.ntp.org` for the server
@@ -59,6 +59,7 @@
     * Set the domain name as vsphere.local and set a password
 * Uncheck join CEIP
 * Finally, click finish and let the process run
+### Updating vCenter and adding the ESXi host
 * Once it's finished click close and it will open the vcenter web page
   * Log in and then change the url to vcenter.brian.local:5480 this will bring you to the management interface
   * Log in again and choose time from the left, and make sure the ntp is set
@@ -67,3 +68,27 @@
   * Accept the terms and click next
   * Uncheck join CEIP
   * Check the box saying the vCenter has been backed up and click finish. Now just wait for the server to update
+* Once the update is complete go back to vcenter on port 443 and log in
+* Once in, right-click on vcenter.brian.local on the left and choose new datacenter then name it
+  * With the datacenter made, right-click on it and choose add host
+  * Input the IP address or hostname of the ESXi server
+  * Now log into the root account
+  * Click next
+  * Skip licensing for now
+  * Leave lockdown mode disabled
+  * Choose the datacenter that was just created as the VM location
+  * Finally, click finish
+### Licensing vCenter and vSphere
+* Now, to license ESXi and vCenter, click manage your licenses at the top
+  * Click add in the top left
+  * Enter the license key into the text box and click next
+  * Name the license, according to which one it is
+  * Click next, then finish
+  * Now choose Assets from the top and check the box next to vcenter.brian.local
+  * Click assign license right above it and choose the license you just added
+  * vCenter should now be licensed
+  * Return back to the licences tab and add the license for vsphere
+  * Go back to assets again, and choose hosts from the top
+  * Choose super2 from the list and assign the vSphere license to it
+  * vCenter and vSphere should now be functioning and licensed
+### Integrating SSO into vCenter
