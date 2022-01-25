@@ -92,3 +92,28 @@
   * Choose super2 from the list and assign the vSphere license to it
   * vCenter and vSphere should now be functioning and licensed
 ### Integrating SSO into vCenter
+* Before integrating SSO into vCenter, ensure the AD server is using ntp
+  * To check if the server is using ntp run the following as admin `w32tm /query /source`
+  * If the server is not using NTP run the following:
+  * `w32TM /config /syncfromflags:manual /manualpeerlist:pool.ntp.org`
+  * `w32tm /config /update`
+  * `w32tm /resync`
+  * Now check again, and the server should be using NTP
+* From the vCenter web interface click the 3 lines in the top left
+  * Choose administration
+  * Then choose Configuration under single sign on
+  * With identity provider selected at the top, choose active directory domain from the left
+  * Choose join AD
+    * Input your domain name (brian.local)
+    * login with your domain admin credentials then click join
+    * Now the vCenter host needs to be rebooted from the management interface at port 5480
+    * Log in to the management interface and click actions in the top left, then reboot
+  * Once the server has rebooted log back into the site on port 443 and return to the sso settings
+  * With identity sources selected, click Add above the table
+  * Set the source type to Active Directory and input the domain name then click add
+  * From the list, select the AD authentication item and choose set as default
+  * On the left choose Users and Groups, then groups
+  * Click on the Administrators group and click add members
+  * From the dropdown, select brian.local
+  * Search for Domain Admins and select it from the list, then save
+* You should now be able to log in to vCenter with your domain admin account
