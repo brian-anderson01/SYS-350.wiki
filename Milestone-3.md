@@ -1,11 +1,11 @@
 ### Initial setup
 * Start off by creating 3 new DNS records for nested one two and three.
-* Next enable autostart for ad-350, mgmt1 vcenter and pfsense
-  * To enable autostart, go to the ESXi web page and login as root
+* Next enable autostart for ad-350, mgmt1 center, and pfsense
+  * To enable autostart, go to the ESXi web page and log in as root
   * In the top left click manage, then choose the system tab
   * Then from the left choose autostart
   * Edit the settings and enable autostart, then click save
-  * Now, twords the bottom choose a VM you want autostart on and click enable
+  * Now, towards the bottom choose a VM you want autostart on and click enable
   * Choose another, and repeat until you have all of the VMs you want to autostart enabled
   * Once enabled, there will be a value for autostart order, the lowest value VM will start first and the highest will start after all of the rest
   * To change the order, select a VM from the list and choose Start Later or Start Earlier
@@ -38,7 +38,7 @@
 ### Creating a VM template in vSphere
 * Start by creating a VM of your choice with the desired settings
 * Once created, shut down the vm and take a snapshot
-* Now, right click on the VM and choose template -> convert to template
+* Now, right-click on the VM and choose template -> convert to template
 * Click on the 3 lines in the top left of the page
 * Choose shortcuts
 * Then choose VM Customization Specifications
@@ -57,3 +57,5 @@
   * Set the hostname and IP address then finish
   * A new VM should appear and have ubuntu already installed with vmware tools, perl, and the deployer account. It should also have the IP address and hostname that were specified while creating the clone
 * This template/cloning process can be repeated for any OS to create templates to easily deploy VMs in the future
+### Reflection
+In this milestone, I created 3 new ESXi hosts using an ova file, licensed them, and configured the networking so that the nested ESXi hosts work properly I also learned how to create a template from a base setup VM and then learned how to use that template to easily create new VMs based off of that template. I created two templates, one for Ubuntu and one for CentOS 7. Both can now be used to deploy future VMs very easily. They also have the option of setting the hostname and IP from the VM creation wizard which saves time and is much more convenient than doing it from within the VM after deployment. I didn't really end up having any major complications with the milestone, finding shortcuts and actions took some time but other than that it was quite painless.
