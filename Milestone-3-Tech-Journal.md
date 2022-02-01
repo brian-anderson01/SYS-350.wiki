@@ -42,8 +42,8 @@
 * Click on the 3 lines in the top left of the page
 * Choose shortcuts
 * Then choose VM Customization Specifications
-* Name it ubuntu 20.04 and set target guest OS as Linux
-* For computer name, choose Enter a name in the Clone/Deploy wizard and set the domain name as brian.local
-* Set the time zone and leave the script blank
-* For network choose manual and then choose NIC1, edit and choose Prompt the user for an IPv4 address
-* Finally, finish the customization
+  * Name it ubuntu 20.04 and set target guest OS as Linux
+  * For computer name, choose Enter a name in the Clone/Deploy wizard and set the domain name as brian.local
+  * Set the time zone and leave the script blank
+  * For network choose manual and then choose NIC1, edit and choose Prompt the user for an IPv4 address
+  * Finally, finish the customization
