@@ -37,7 +37,7 @@
   * Repeat the process for nested2 and 3
 ### Creating a VM template in vSphere
 * Start by creating a VM of your choice with the desired settings
-* Once created, shutdown the vm and take a snapshot
+* Once created, shut down the vm and take a snapshot
 * Now, right click on the VM and choose template -> convert to template
 * Click on the 3 lines in the top left of the page
 * Choose shortcuts
@@ -47,3 +47,13 @@
   * Set the time zone and leave the script blank
   * For network choose manual and then choose NIC1, edit and choose Prompt the user for an IPv4 address
   * Finally, finish the customization
+* Once that has been created, we can create a new VM with this template
+  * Go back to the inventory and create a new VM
+  * On the first page, choose Deploy from template
+  * Select the template from the Data Center tab
+  * Go through the creation as you normally would until the clone options section
+  * Once on the clone tab, check the Customize the operating system box
+  * Choose ubuntu from the list in the customize guest OS page
+  * Set the hostname and IP address then finish
+  * A new VM should appear and have ubuntu already installed with vmware tools, perl, and the deployer account. It should also have the IP address and hostname that were specified while creating the clone
+* This template/cloning process can be repeated for any OS to create templates to easily deploy VMs in the future
