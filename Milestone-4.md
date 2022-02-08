@@ -15,6 +15,6 @@
 * pyvmomi github
   * https://github.com/vmware/pyvmomi/
 * pyvmomi community samples
- * https://github.com/vmware/pyvmomi-community-samples/tree/master/samples
+  * https://github.com/vmware/pyvmomi-community-samples/tree/master/samples
 * Github directory downloader (download a directory without cloning an entire repo)
   * https://download-directory.github.io/
