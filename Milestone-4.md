@@ -1,0 +1,20 @@
+### Installing VMware Tools on pfsense
+* Go to the pfsense web interface and log in
+* Hover over System and choose package manager
+* Click Available packages near the top
+* Search for "vmware" and Open-VM-Tools should show up
+* Click install on the right and wait for it to finish
+* Finally, reboot the VM and VMware tools should be installed
+
+
+### Useful links
+* VM summary query options
+  *https://vdc-repo.vmware.com/vmwb-repository/dcr-public/1ef6c336-7bef-477d-b9bb-caa1767d7e30/82521f49-9d9a-42b7-b19b-9e6cd9b30db1/vim.vm.Summary.ConfigSummary.html
+* Mega lists of all the vSphere API options
+  * https://vdc-repo.vmware.com/vmwb-repository/dcr-public/1ef6c336-7bef-477d-b9bb-caa1767d7e30/82521f49-9d9a-42b7-b19b-9e6cd9b30db1/index-properties.html
+* pyvmomi github
+  * https://github.com/vmware/pyvmomi/
+* pyvmomi community samples
+ * https://github.com/vmware/pyvmomi-community-samples/tree/master/samples
+* Github directory downloader (download a directory without cloning an entire repo)
+  * https://download-directory.github.io/
