@@ -25,16 +25,23 @@
 * Now create 3 AD users for the user folders you just created
 * Create 2 AD Groups, named `sys350-power-user` and `sys350-restricted-user`
 * Add two users to restricted and one to power user
-* If you attempt to login to vcenter as any of these users it will error and say you dont have access
+* If you attempt to login to vcenter as any of these users it will error and say you don't have access
 * To grant access do the following:
-  * Click one of the folders you made ealier and choose the permissions tab
+  * Click one of the folders you made earlier and choose the permissions tab
   * Click add near the top
   * Choose the AD domain in the domain dropdown, then search for the power user group
   * Then choose Virtual machine power user for the role
   * Check the propagate to children box
-  * Now right click on a vm and move it to the folder
+  * Now right click on a VM and move it to the folder
   * The user should have access to the VM when they log into vCenter
-* Now make the power user role on the shared vms folder and make a new one for the restricted users with the Virtual machine console user role
-* 
+* Now make the power user role on the shared VMs folder and make a new one for the restricted users with the Virtual machine console user role
+* Users in the power-user ad group will now have full VM control and users in the restricted group will have limited control
+### Clone a vSphere role and edit permissions
+* In vCenter, logged in as an admin, click the three lines in the top left and choose Administration
+* Now, choose Roles from the left side, then choose the role you want to clone from the list and click clone at the top
+* Set the role name and description, then click Ok
+* Once you have done that, select the new role from the list and click edit
+* Choose a category from the left and then check or uncheck the permissions on the right. Once you have the permissions set as you like, click Save
+* Now you can apply the permission to a folder or object in vCenter as we did above
 
    
