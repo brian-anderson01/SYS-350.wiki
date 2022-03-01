@@ -1,3 +1,5 @@
+### Network information
+the openstack server is installed on xubuntu in SKiff. It has been assigned a static IP of 192.168.1.242 and the gateway over there is 192.168.1.250. The box is accessible from chrome remote desktop as configured by me.
 ### Installing OpenStack
 Run the following commands to install and configure OpenStack
 `sudo snap install microstack --devmode --beta`
