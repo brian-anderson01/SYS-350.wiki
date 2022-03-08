@@ -1,11 +1,11 @@
 ### Network information
 the openstack server is installed on xubuntu in SKiff. It has been assigned a static IP of 192.168.1.242 and the gateway over there is 192.168.1.250. The box is accessible from chrome remote desktop as configured by me.
 ### Installing OpenStack
-Run the following commands to install and configure OpenStack
-`sudo snap install microstack --devmode --beta`
-`sudo microstack init --auto --control`
-To login the username is admin and to get the password, run this command:
-`sudo snap get microstack config.credentials.keystone-password`
+* Run the following commands to install and configure OpenStack
+* `sudo snap install microstack --devmode --beta`
+* `sudo microstack init --auto --control`
+* To login the username is admin and to get the password, run this command:
+* `sudo snap get microstack config.credentials.keystone-password`
 * Once logged in you can change the admin password by clicking admin in the top left, then settings
 * In the settings click change password on the left
 ### Reflection
