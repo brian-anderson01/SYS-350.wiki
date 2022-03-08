@@ -105,4 +105,64 @@
   * Open a new terminal window and run `source ~/Downloads/admin-openrc.sh` When it asks for a password input admin
   * The admin user in mydomain can now run commands against openstack cloud
 ### Tenants
-* 
+* Sign out of the admin account and login as myuser with the password mypassword
+* In the top right, click myuser and click openstack rc file and save it
+* `source ~/Downloads/myproject-openrc.sh`
+* myuser will now be able to interact with openstack through the cli
+* If you go to images in the dashboard, note that any images that were set to public are not shown in the list. This is becauase private images can only be accessed by admins
+* Create a keypair:
+  * `openstack --insecure keypair create --private-key ~/Downloads/mykeypair.pem --type ssh mykeypair`
+* List all keypairs:
+  * `openstack --insecure keypair list`
+* This can also be done in the dashboard by going to Project -> Compute -> Key Pairs and clicking the Create Key Pair button on the right
+  * Name the key pair and choose SSH key for the type
+  * Once you click create key pair it will download the key and show up in the list
+### Networking
+* To start off log into the web dashboard as myuser and then make sure the terminal is logged in as my user by running `source ~/Downloads/myproject-openrc.sh`
+* To display network topology, navigate to Project -> Network -> Network Topology
+* Create a new network and list all networks:
+  * `openstack --insecure network create mynetwork`
+  * `openstack --insecure network list`
+* Create a new subnet and list all subnets:
+  * `openstack --insecure subnet create --network mynetwork --subnet-range 192.168.0.0/24 --allocation-pool start=192.168.0.101,end=192.168.0.200 --dns-nameserver 8.8.8.8 mysubnet`
+  * `openstack --insecure subnet list`
+* Networks can also be managed through the dashboard:
+  * Navigate to Project -> Network -> Networks and click the Create Network button on the right
+    * Name the network `mynetwork` then choose Subnet at the top
+    * Name the subnet `mysubnet` and then input the network address `192.168.0.0/24`
+    * Now, choose subnet details
+    * For allocation pools input `192.168.0.101,192.168.0.200`
+    * Set DNS Name Servers to `8.8.8.8`
+  * Finally, click create
+* Create a new router and list all routers:
+  * `openstack --insecure router create myrouter`
+  * `openstack --insecure router list`
+* Now set the external network as a gateway for the router:
+  * `openstack --insecure router set --external-gateway external myrouter`
+* Attach the router to mysubnet:
+  * `openstack --insecure router add subnet myrouter mysubnet`
+* Routers can also be managed from the dashboard
+  * Navigate to Project -> Network -> Routers and click the Create Router button on the right
+  * Name the router and set the external network to external, then click create router
+  * Click on its name, navigate to the Interfaces tab and click the Add Interface button on the right
+  * Attach it to mysubnet and click submit
+* Create a floating IP and list all floating IPs
+  * `openstack --insecure floating ip create external`
+  * `openstack --insecure floating ip list`
+* Floting IPs can also be managed through the dashboard:
+  * Navigate to Project -> Network -> Floating IPs and click the Allocate IP to Project button on the right
+  * Add a description if you want and then click Allocate IP
+* Create a security group and lisdt all secuirty groups
+  * `openstack --insecure security group create mysecuritygroup`
+  * `openstack --insecure security group list`
+* Add a rule to the security group allowing port 22 inbound from anywhere
+  * `openstack --insecure security group rule create --remote-ip 0.0.0.0/0 --dst-port 22:22 --protocol tcp --ingress mysecuritygroup`
+* List all rules in a security group:
+  * `openstack --insecure security group rule list mysecuritygroup`
+* Manage security groups in the dashboard:
+  * Navigate to Project -> Network -> Security Groups and click the Create Security Group button on the right
+  * Name the security group and then click the Create Security Group button
+  * The security group should automatically open after creation with some defulat rules already present
+  * At the top, click add rule
+  * For the rule choose SSH, then click add
+### Instances
