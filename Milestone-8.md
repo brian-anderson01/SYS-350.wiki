@@ -162,7 +162,68 @@
 * Manage security groups in the dashboard:
   * Navigate to Project -> Network -> Security Groups and click the Create Security Group button on the right
   * Name the security group and then click the Create Security Group button
-  * The security group should automatically open after creation with some defulat rules already present
+  * The security group should automatically open after creation with some default rules already present
   * At the top, click add rule
   * For the rule choose SSH, then click add
 ### Instances
+To launch an instance run this command:
+  * `openstack --insecure server create --flavor myflavor --image 20.04 --network mynetwork --key-name mykeypair --min 2 --max 2 myinstance`
+  * This will create a new instance running the ubuntu 20.04 image, assign it to mynetwork and use mykeypair for the ssh key
+* To list all instances run this command:
+  * `openstack --insecure server list`
+  * The output should look similar to the one below \
+![](https://i.imgur.com/syYUlsj.png)
+* Once the instance is ready to use the Status will change from BUILD to ACTIVE
+* Instances can also be created in the dashboard by doing the following:
+  * Navigate to Project -> Compute -> Instances and click Launch Instance
+  * Name the instance `myinstance` and set the count to 2
+  * Next, click source on the left
+  * Click no for Create a new volume
+  * Click the arrow pointing up next to 20.04
+  * Now go to flavor and click the arrow pointing up to select a flavor
+  * Finally, click Launch instance
+* Your instances page should now show your new instances \
+![](https://i.imgur.com/shriLVz.png)
+* Now that the instance is up, we can assign it a floating IP to assign a floating IP to myinstance-1 run the following commands
+  * `IP=$(openstack --insecure floating ip list | tail -n 2 | head -n 1 | awk '{print $4}')`
+  * `openstack --insecure server add floating ip myinstance-1 $IP`
+  * A floating IP address should now be assigned to the instance, no output is shown for these commands
+* This can also be done in the dashboard by preforming the following actions:
+  * Navigate to Project -> Compute -> Instances. Then, under the Actions column beside myinstance-1, select Associate Floating IP from the drop-down menu
+  * Now select an available IP address from the drop-down menu and click associate
+  * If no floating IPs are available click the plus button and create one, then click Allocate IP. This should automatically add it to the selection in the first pop-up. Now click Associate.
+* The floating IPs should now show in the IP address column as seen below
+![](https://i.imgur.com/AsDxdKN.png)
+* Instances can also be added to security groups by running the following commands:
+  * First the permissions need to be set on the ssh key
+    * `chmod 0400 ~/Downloads/mykeypair.pem`
+  * Now we can add an instance to a security group:
+    * `openstack --insecure server add security group myinstance-1 mysecuritygroup`
+  * You should now be able to access the instance through ssh:
+    * `IP=$(openstack --insecure floating ip list | tail -n 2 | head -n 1 | awk '{print $4}')`
+    * `ssh -i ~/Downloads/mykeypair.pem -o StrictHostKeyChecking=no ubuntu@$IP`
+![](https://i.imgur.com/ETf8uTT.png)
+* Security groups can also be attached to instances through the dashboard by preforming the following:
+  * Navigate to Project -> Compute -> Instances. Then, under the Actions column beside myinstance-2, select Edit Security Groups from the drop-down menu
+  * Under All Security Groups, click the + next to the one you would like to add then click save
+  * You should now be able to ssh into both instance-1 and 2 by running the commands to connect above from a terminal
+* To delete an instance run this command:
+  * `openstack --insecure server delete myinstance-2`
+* Instances can also be delted from the dashboard by doing the following:
+  * Navigate to Project -> Compute -> Instances. Then, under the Actions column beside myinstance-1, select Delete Instance from the drop-down menu
+  * When the pop-up shows, click Delete Instance
+  * The instance should no longer show in the list
+### Teardown
+* To stop and start openstack if it isn't going to be used run the following commands:
+  * `sudo snap stop microstack`
+  * `sudo snap start microstack`
+  * These commands may take some time and will result in Stopped or Started once they have finished running
+* To stop and completely delete openstack run the following commands:
+  * `sudo snap stop microstack`
+  * This may take some time and should output `Stopped.` once finished
+  * `sudo snap remove --purge microstack`
+  * `sudo snap remove --purge openstackclients`
+  * `rm -rf ~/snap/microstack/`
+  * `rm -rf ~/snap/openstackclients/`
+  * `sudo reboot`
+
