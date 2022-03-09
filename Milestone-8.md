@@ -1,6 +1,6 @@
 ### Components
 * TO view all openstack projects on your server run the following:
-  * `microstack.openstack server list --all-projects`
+  * `sudo microstack.openstack server list --all-projects`
 * Openstack has a SQL database within it. To access it first get the password with this command:
   * `sudo snap get microstack config.credentials.mysql-root-password`
 * Then connect with this: 
@@ -8,6 +8,7 @@
   * `show databases;`
 * To list all message queues run this command:
   * `sudo microstack.rabbitmqctl list_queues`
+![](https://i.imgur.com/xP5PWPG.png)
 * Log into the openstack web portal and click admin in the top right
 * Click OpenStack RC File to download the file. This will be used later on.
 * Now we can do the initial setup
