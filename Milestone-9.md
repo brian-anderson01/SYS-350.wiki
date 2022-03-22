@@ -56,3 +56,9 @@
     * Make sure the Pool is set to external, then click Allocate IP
     * Finally, make sure the port is correct then click Associate
 * Now we can SSH into the instace by runnning `ssh cirros@x.x.x.x -i sys350.pem`
+* To create a new image to make instances from navigate to Project -> Compute -> Images
+  * Click Create Image on the right
+  * Name the image and then browse for the file and select it
+  * Set the format to whatever the file type the image is and click Create Image
+* Now create a new instance similar to above, except choosing the newly created image this time
+### Reflection
