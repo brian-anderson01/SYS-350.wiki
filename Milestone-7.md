@@ -6,6 +6,7 @@ the openstack server is installed on xubuntu in SKiff. It has been assigned a st
 * `sudo microstack init --auto --control`
 * To login the username is admin and to get the password, run this command:
 * `sudo snap get microstack config.credentials.keystone-password`
+* Now login at `10.20.20.1` in a browser
 * Once logged in you can change the admin password by clicking admin in the top left, then settings
 * In the settings click change password on the left
 ### Reflection
