@@ -1,6 +1,6 @@
 ### Create a new domain
 * Login and initialize openstack from the command line. Ensure you are able to run commands as the default admin (see milestone 8)
-* Once the command line is initalized, run the following command:
+* Once the command line is initialized, run the following command:
   * `openstack --insecure domain create --description "yourname's domain" yourname`
 * Now create a new admin account by running the following:
   * `openstack --insecure user create --domain domainname --password Password name-adm`
@@ -27,7 +27,7 @@
   * Navigate to Project -> Network -> Networks
   * Now click Create Network
   * Name the network, then click subnet
-  * Name the new subnet and set the netowrk address as `172.16.99.0/24`
+  * Name the new subnet and set the network address as `172.16.99.0/24`
   * Leave gateway address blank for now and leave DHCP enabled
   * Input a public DNS server or two so that DNS works
   * Finally, click Create
@@ -55,7 +55,7 @@
   * Click the + under IP Address
     * Make sure the Pool is set to external, then click Allocate IP
     * Finally, make sure the port is correct then click Associate
-* Now we can SSH into the instace by runnning `ssh cirros@x.x.x.x -i sys350.pem`
+* Now we can SSH into the instance by running `ssh cirros@x.x.x.x -i sys350.pem`
 * To create a new image to make instances from navigate to Project -> Compute -> Images
   * Click Create Image on the right
   * Name the image and then browse for the file and select it
