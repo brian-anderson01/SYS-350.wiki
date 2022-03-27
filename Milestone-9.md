@@ -62,3 +62,4 @@
   * Set the format to whatever the file type the image is and click Create Image
 * Now create a new instance similar to above, except choosing the newly created image this time
 ### Reflection
+In this lab I learned quite a bit. I already knew how to do a lot of what we did in this lab because of milestone 8. However, I got to create some actual VMs and networks not just a bunch of temporary test stuff. I learned how to get the debian image up and running as well as the cirros one. Along with that we did all of the networking, created the domain, floating IPs, routes, etc. I think OpenStack is certainly free, or at least compared to VMware equivalent software. I do think that OpenStack is simpler and not quite as in-depth and nitty gritty as VMware products, but that's expected when you are paying for the software. For many small businesses or personal use, this simplicity could be a good thing.
