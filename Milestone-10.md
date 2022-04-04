@@ -21,10 +21,44 @@
   * Finally, click next
   * Check the box to customize config before install and click finish
   * In the customization click SATA Disk 1, the source path should be the raw img. Set the Disk bus to Virtio
-  * Now click add harware at the bottom and choose storage. Make the size 10gb and the bus tpye as SCSI, then click finish
+  * Now click add harware at the bottom and choose storage. Make the size 10gb and the bus type as SCSI, then click finish
   * Choose the NIC and set the model to virtio
   * Click add hardware again, choose storage, select `select or create custom storage` and click manage, then choose browse local and choose the driver iso then click finish
   * Set the boot options to boot to the windows server disk
   * Finally, click apply in the bottom right, then Begin installation at the top left.
-
-  
+* The VM should now boot up and bring you to the windows server install. 
+  * Click install now and wait, then choose Windows server 2019 Standard (Desktop Experience)
+  * Once you get to the install, choose `Custom: Install Windows only`
+  * Now click `Load driver` in the bottom left
+  * Browse to the drive with the drivers mounted on it and find the ethernet driver under `\Drivers\NetKVM\2k19\amd64\`
+  * Click ok, then next to install the driver
+  * Repeat this for the following drivers: `\Drivers\viostor\2k19\amd64\` and `\Drivers\vioscsi\2k19\amd64\`
+  * Once all 3 drivers are installed you should see 2 drives. Click on the 15GB drive and click next to start the windows install
+  * Once windows has instlled it should boot into windows server and you will need to set a password. After this log in.
+  * Once logged in, open powershell and run the following commands
+    * `Enable-NetFirewallRule -name RemoteDesktop-UserMode-In-TCP`
+    * `Set-ExecutionPolicy Unrestricted`
+  * Next, go to setting and search for remote desktop -> choose allow remote desktop access to your computer -> Allow remote connections to this computer, click ok.
+  * Open file explorer and go to my computer, find the virtio-win drive and open it. Run virtio-win-gt-x64 to install the drivers on the server.
+  * Once that install finishes, run virtio-win-guest-tools from the virtio-win drive.
+* Once the drivers are installed we need to install one last thing, cloudbase-init
+  * Go to [this link](https://cloudbase.it/downloads/CloudbaseInitSetup_Stable_x64.msi) to download the cloudbase-init setup
+  * Run the setup and leave everything default except for serial port which should be set to COM1 and check the box to run as local system.
+  * Once the installation finishes, check both of the boxes and click finish
+  * The VM should now shutdown and is ready to be used with OpenStack
+### Import the raw image into OpenStack
+* Start by copying the image from its original folder as it is only accessible to root there. Run the following commands
+  * `sudo cp /var/lib/libvirt/images/win2k19raw.img /home/user/Documents`
+  * `cd /home/user/Documents`
+  * `sudo chown username win2k19raw.img`
+* Open a browser and log into the openstack web interface
+* Go to Compute -> Images -> Create image
+  * Name the image Windows server 2019 or something similar to this
+  * Browse for the image file and navigate to the image file that you copied earlier
+  * Set format as ISO
+  * Set the minimum disk to 25 GB and minimum ram to 4096 MB
+  * Set the visibility as you choose and click create image then wait, this could take a while
+  * Once that closes you will need to wait until the image is done queuing and is set as active
+* Now we need to create an actual instance
+  * Go to Compute -> Instances -> Launch Instance
+  * 
