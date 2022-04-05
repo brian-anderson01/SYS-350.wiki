@@ -61,4 +61,15 @@
   * Once that closes you will need to wait until the image is done queuing and is set as active
 * Now we need to create an actual instance
   * Go to Compute -> Instances -> Launch Instance
-  * 
+  * Name the instance and click next
+  * Set the boot source as Image and make the volume size 25GB
+  * Click the arrow next to your windows server image to select it, then click next
+  * Use m1.medium for the flavor and click next
+  * Select your network and click next
+  * Skip to secuurity groups and choose your security group from the list
+  * Ensure your keypair is selected then click launch instance
+* Now we just need to retrieve the admin password, to do this open terminal and run the following:
+  * `nova --insecure get-password "server19-instance" 2>/dev/null | base64 -d | openssl rsautl -decrypt -inkey keys/sys350.pem`
+  * This should output a password, use this to login as the administrator on your new server 2019 instance
+### Reflection
+Overall I would say that this approach to installing windows is not user friendly at all and ends up being quite time consuming. I think you would be best off creating this instance, then cloning it so that you always have a base server instance available to clone. This would negate having to do the install with KVM every time you wanted to deploy a server 2019 instance. Once it's on openstack the process is pretty easy and the same as any other OS. However, I never even got the image working so that's enough for me to likely never use openstack personally. If windows support was implemented then openstack isn't half bad, but seems like its more for personal use than enterprise.
