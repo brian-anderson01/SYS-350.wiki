@@ -71,3 +71,5 @@
 * Choose network and set the Virtual Switch to internal LAN
 * Now click ok and boot up the VM
 * Your windows 11 VM should be ready to go
+### Reflection
+I thought that the Hyper-V setup was actually quite easy and maybe even easier than ESXi/vSphere setup. Creating new VMs and importing VMs is quite easy as well. I'd say the VM creation was of similar complexity as vSphere. The windows deployment and Linux deployment were both relatively easy and had no issues. Certainly easier to setup than OpenStack. Overall, I'm a fan of Hyper-V and I'd use it or ESXi/vCenter for sure.
