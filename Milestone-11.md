@@ -35,3 +35,39 @@
   * Choose I don't want to use Microsoft Update, then click next and next again
   * Leave the defaults checked and click next
   * Make sure Generate a self-signed certificate is selected and leave the port as 443, then click Install
+* Now open a browser and go to https://serverip
+* This should prompt you with a login, use your server user's credentials to login
+* Once you login, you shouild see that the add-ons are updating and your server should be in the list
+* Click on your server and it should bring you to the manager
+* The Virtual machine and virtual switch add-ons will install automatically and will show under tools on the left.
+### Creating a pfsense VM
+* Open Hyper-V manager again and click the server on the left
+* Click New on the right and choose virtual machine
+  * Name the new VM and if you want to choose the location where you want to store the VM, then click next
+  * Choose generation 1 or 2 depending on your OS and click next
+  * Set how much memory you want to give the VM and click next
+  * Choose your wan network as the firewall will need access to it, we will add the LAN after
+  * Now set your virtual drive size and make any other necessary adjustments, then click next
+  * Now choose the ISO you downloaded that will be used to install the OS
+  * Click next and then finish
+* Now right click the VM and click settings
+  * Click security on the left and disable secure boot by unchecking the box
+  * Next, click add hardware at the top of the list, choose Network Adapter and click Add
+  * Set the virtual switch as the internal LAN, then click OK
+* Boot up the VM by right clicking the VM and then choosing start
+* Connect to the VM by right clicking and then clicking Connect
+* Finally, install and configure pfsense. When the install finishes, open the VM settings again and remove the DVD drive or set the media as none.
+### Creating a Windows 11 VM with Hyper-V
+* Start by downloading the VM [from here](https://developer.microsoft.com/en-us/windows/downloads/virtual-machines/)
+* Choose the Hyper-V VM download and wait for it to finish
+* Unzip the file and move the folder to where you would like to keep it
+* Return to the Hyper-V manager and choose Import Virtual Machine from the right.
+* Browse for the folder that you just unzipped then click next
+* Choose if you want to register, restore or copy the VM, I chose copy, then click next
+* Choose where you want to store the VM then click next
+* Choose where you want to store the imported virtual drives and click next
+* Finally, click finish and wait
+* Once the VM has finished copying right click the VM and click settings
+* Choose network and set the Virtual Switch to internal LAN
+* Now click ok and boot up the VM
+* Your windows 11 VM should be ready to go
