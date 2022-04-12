@@ -19,3 +19,11 @@
 * Finally, choose the parent disk, which should be the disk of the VM you want to create a linked clone of
 * Choose finish
 ### Hyper-V PowerShell commands
+* List all VMs
+  * `Get-VM`
+* Shutdown VM
+  * `Stop-VM -Name "vmname"`
+* Boot up VM
+  * `Start-VM -Name "vmname"`
+* Change VM virtual switch
+  * `Get-VM "vmname" | Get-VMNetworkAdapter | Connect-VMNetworkAdapter -SwitchName "virtualswitchname"`
