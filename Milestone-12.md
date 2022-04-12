@@ -27,3 +27,8 @@
   * `Start-VM -Name "vmname"`
 * Change VM virtual switch
   * `Get-VM "vmname" | Get-VMNetworkAdapter | Connect-VMNetworkAdapter -SwitchName "virtualswitchname"`
+* I also created a short script to create linked clones using powershell which can be found [here](https://github.com/brian-anderson01/SYS-350/blob/main/hyperv-linkedclone.ps1)
+### Reflection
+Overall, I'm really liking Hyper-V so far. It's quite easy to use with the GUI and doesn't really present many problems. I'd argue it's even easier to pickup than vCenter because there just isn't as much going on as far as submenus and stuff on the screen. I think that using PowerShell automate Hyper-V is significantly easier to use and setup than pyvmomi. Simple commands like shutting down, booting up, snapshots etc were so easy they could be done in one short line. Even creating the linked clone only ended up being 10 or so lines and half of that was user input. Pyvmomi would have been way longer and involved signing into vCenter and a bunch of other stuff. Overall, PowerShell was way easier and I look forward to doing more with Hyper-V.
+### Useful resources
+https://docs.microsoft.com/en-us/virtualization/hyper-v-on-windows/quick-start/try-hyper-v-powershell
